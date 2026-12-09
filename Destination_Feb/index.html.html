@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>☀️ Málaga Smart Travel Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8f9fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #edf2f7;
+      --bg-review: #f7fafc;
+      --text-main: #1a202c;
+      --text-heading: #1a365d;
+      --text-sub: #2b6cb0;
+      --text-muted: #4a5568;
+      --text-light: #718096;
+      --border-color: #e2e8f0;
+      --accent-blue: #3182ce;
+      --accent-blue-dark: #2b6cb0;
+      --accent-gold: #9a822d;
+      --success-bg: #f0fff4;
+      --success-border: #9ae6b4;
+      --success-text: #22543d;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #0f172a;
+        --bg-card: #1e293b;
+        --bg-subtle: #334155;
+        --bg-review: #263349;
+        --text-main: #f1f5f9;
+        --text-heading: #93c5fd;
+        --text-sub: #60a5fa;
+        --text-muted: #cbd5e1;
+        --text-light: #94a3b8;
+        --border-color: #334155;
+        --accent-blue: #3b82f6;
+        --accent-blue-dark: #2563eb;
+        --accent-gold: #d4af37;
+        --success-bg: rgba(34, 84, 61, 0.35);
+        --success-border: #2f855a;
+        --success-text: #9ae6b4;
+        --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 20px 16px 60px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .subtitle-bar {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* Navigation Tabs */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      min-width: 95px;
+      height: 44px;
+      padding: 0 12px;
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography */
+    h2.section-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 14px;
+      margin-top: 8px;
+    }
+
+    h3.sub-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin: 18px 0 8px;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    hr.divider {
+      border: 0;
+      border-top: 1px solid var(--border-color);
+      margin: 22px 0;
+    }
+
+    a.map-link {
+      display: inline-block;
+      color: var(--accent-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a.map-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Flight Information Card (Tab 1) */
+    .flight-wrapper {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flight-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .flight-topbar-label {
+      font-size: 12px;
+      color: var(--text-light);
+      line-height: 1.3;
+    }
+
+    .flight-topbar-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .flight-topbar-right {
+      text-align: right;
+    }
+
+    .flight-heading {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .flight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .flight-card {
+      border: 1px dashed rgba(66, 153, 225, 0.7);
+      border-radius: 6px;
+      padding: 16px 14px;
+      text-align: center;
+      background: rgba(66, 153, 225, 0.04);
+      line-height: 1.55;
+    }
+
+    .flight-route-header {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .flight-num {
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .flight-city-pair {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .flight-date, .flight-time {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .flight-codes {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 6px;
+    }
+
+    .pax-section {
+      border-top: 1px solid var(--border-color);
+      padding-top: 16px;
+    }
+
+    .pax-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .pax-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    .pax-list {
+      list-style-type: disc;
+      margin: 0 0 8px 20px;
+      color: var(--text-light);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .pax-flight-code {
+      color: var(--text-main);
+      font-weight: 600;
+      margin: 0 6px;
+    }
+
+    /* Hotel Branding Card */
+    .hotel-brand-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .hotel-sub-narrative {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .callout-success {
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .callout-info {
+      background-color: rgba(49, 130, 206, 0.1);
+      border: 1px solid rgba(49, 130, 206, 0.35);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-top: 16px;
+    }
+
+    /* Schedule Lists (Tab 2) */
+    ul.schedule-list {
+      margin-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    ul.schedule-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Dynamic Form */
+    .planner-form {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-blue-dark);
+    }
+
+    .added-stop-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .btn-delete {
+      background: transparent;
+      border: 1px solid currentColor;
+      color: inherit;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Weather Metrics (Tab 3) */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .metric-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    .forecast-row {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    /* Food & Review Cards (Tab 4 - Transparent & Side-by-Side) */
+    .resto-card {
+      background: transparent;
+      border: 1px solid rgba(128, 128, 128, 0.28);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .resto-card h3 {
+      color: var(--text-sub);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .resto-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin: 6px 0 10px 0;
+    }
+
+    .resto-rating {
+      font-size: 14px;
+      font-weight: 700;
+      color: #d69e2e;
+    }
+
+    .resto-distance {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .food-media-reviews {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 14px;
+      align-items: start;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 600px) {
+      .food-media-reviews {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .food-thumb-box {
+      background: rgba(128, 128, 128, 0.07);
+      border-radius: 6px;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .food-thumb {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .food-thumb-caption {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 5px;
+      line-height: 1.3;
+    }
+
+    .reviews-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .review-embed {
+      background: rgba(128, 128, 128, 0.08);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .review-author {
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    /* Interactive Map Iframe (Tab 5) */
+    .map-embed {
+      width: 100%;
+      height: 350px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin: 10px 0 8px;
+    }
+
+    .route-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(128, 128, 128, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    /* History Era Blocks (Tab 6) */
+    .era-block {
+      background: transparent;
+      border: 1px solid rgba(128, 128, 128, 0.25);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    /* Sights Cards (Tab 7 - Smaller image alongside Google Maps link) */
+    .sight-block {
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .sight-media-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .sight-media-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .sight-thumb {
+      width: 170px;
+      height: 115px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-color);
+    }
+
+    .sight-caption {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- App Header -->
+    <header>
+      <h1>☀️ Málaga Smart Travel Companion</h1>
+      <div class="subtitle-bar">
+        <strong>Dates:</strong> Sun, 31 Jan – Wed, 03 Feb 2027 | <strong>Reservation:</strong> DBGN5R | <strong>Base:</strong> Palacio Solecio
+      </div>
+    </header>
+
+    <!-- 7 Navigation Tabs -->
+    <nav class="tabs-nav" role="tablist">
+      <button class="tab-btn active" data-tab="logistics">✈️ Logistics</button>
+      <button class="tab-btn" data-tab="itinerary">📅 Itinerary</button>
+      <button class="tab-btn" data-tab="weather">🌤️ Weather</button>
+      <button class="tab-btn" data-tab="food">🍷 Food</button>
+      <button class="tab-btn" data-tab="walking">🚶 Walking</button>
+      <button class="tab-btn" data-tab="history">🏛️ History</button>
+      <button class="tab-btn" data-tab="sights">📍 Sights</button>
+    </nav>
+
+    <!-- TAB 1: LOGISTICS -->
+    <section id="tab-logistics" class="tab-panel active">
+      <h2 class="section-title">Travel Details</h2>
+
+      <div class="flight-wrapper">
+        <div class="flight-topbar">
+          <div>
+            <div class="flight-topbar-label">Destination:</div>
+            <div class="flight-topbar-val">Malaga</div>
+          </div>
+          <div class="flight-topbar-right">
+            <div class="flight-topbar-label">Reservation:</div>
+            <div class="flight-topbar-val">DBGN5R</div>
+          </div>
+        </div>
+
+        <div class="flight-heading">Your flight information</div>
+
+        <div class="flight-grid">
+          <div class="flight-card">
+            <div class="flight-route-header">✈️ To Malaga <span class="flight-num">FR7046</span></div>
+            <div class="flight-city-pair">Dublin - Malaga</div>
+            <div class="flight-date">Sun, 31 Jan 27</div>
+            <div class="flight-time">Departure time - <strong>10:00</strong></div>
+            <div class="flight-time">Arrival time - <strong>14:00</strong></div>
+            <div class="flight-codes">(DUB) - (AGP)</div>
+          </div>
+
+          <div class="flight-card">
+            <div class="flight-route-header">✈️ To Dublin <span class="flight-num">FR7045</span></div>
+            <div class="flight-city-pair">Malaga - Dublin</div>
+            <div class="flight-date">Wed, 03 Feb 27</div>
+            <div class="flight-time">Departure time - <strong>16:00</strong></div>
+            <div class="flight-time">Arrival time - <strong>18:10</strong></div>
+            <div class="flight-codes">(AGP) - (DUB)</div>
+          </div>
+        </div>
+
+        <div class="pax-section">
+          <div class="pax-title">Passenger(s):</div>
+          <div class="pax-name">Mr KILLIAN MOYNAGH</div>
+          <ul class="pax-list">
+            <li>Flight out: <span class="pax-flight-code">FR7046</span> 11A, Priority &amp; 2 Cabin Bags</li>
+            <li>Flight back: <span class="pax-flight-code">FR7045</span> 10A, Priority &amp; 2 Cabin Bags</li>
+          </ul>
+          <div class="pax-name">Ms AINE MOORE</div>
+          <ul class="pax-list">
+            <li>Flight out: <span class="pax-flight-code">FR7046</span> 11B, Priority &amp; 2 Cabin Bags</li>
+            <li>Flight back: <span class="pax-flight-code">FR7045</span> 10B, Priority &amp; 2 Cabin Bags</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">Accommodation Details</h2>
+      <h3 class="sub-title">Venue: Palacio Solecio</h3>
+
+      <div class="hotel-brand-card">
+        <svg width="150" height="160" viewBox="0 0 200 210" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto; display: block;">
+          <path d="M90 32C92 20 108 20 110 32C118 22 130 30 124 40C155 52 165 95 150 128C136 158 100 165 72 152C42 138 36 94 58 62C68 47 82 40 90 32Z" stroke="#9A822D" stroke-width="3.5" fill="none"/>
+          <g fill="#9A822D">
+            <circle cx="100" cy="74" r="3.2"/>
+            <circle cx="92" cy="85" r="3.2"/><circle cx="100" cy="85" r="3.2"/><circle cx="108" cy="85" r="3.2"/>
+            <circle cx="84" cy="96" r="3.2"/><circle cx="92" cy="96" r="3.2"/><circle cx="100" cy="96" r="3.2"/><circle cx="108" cy="96" r="3.2"/><circle cx="116" cy="96" r="3.2"/>
+            <circle cx="92" cy="107" r="3.2"/><circle cx="100" cy="107" r="3.2"/><circle cx="108" cy="107" r="3.2"/>
+            <circle cx="100" cy="118" r="3.2"/>
+          </g>
+          <text x="100" y="180" text-anchor="middle" font-family="'Cinzel', 'Georgia', serif" font-size="16" letter-spacing="4" fill="currentColor">PALACIO</text>
+          <text x="100" y="202" text-anchor="middle" font-family="'Cinzel', 'Georgia', serif" font-size="22" letter-spacing="3" font-weight="bold" fill="currentColor">SOLECIO</text>
+        </svg>
+        <div class="hotel-sub-narrative">1 x Deluxe Palacio, 3 nights, 2 Adults</div>
+      </div>
+
+      <div class="callout-success">
+        <p><strong>Address:</strong> Calle Granada, 61, Centro Histórico, 29015 Málaga, Spain</p>
+        <p><strong>Booking Type:</strong> Bed &amp; Breakfast (B&amp;B)</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Palacio+Solecio+Malaga" target="_blank">📍 Open Hotel in Google Maps</a>
+      </div>
+    </section>
+
+    <!-- TAB 2: ITINERARY & DYNAMIC PLANNER -->
+    <section id="tab-itinerary" class="tab-panel">
+      <h2 class="section-title">Potential Schedule</h2>
+
+      <h3 class="sub-title">Sunday, Jan 31: Arrival &amp; Portside Sunset</h3>
+      <ul class="schedule-list">
+        <li><strong>2:30 PM:</strong> Arrive at airport (FR7046 lands 14:00), take quick taxi to <em>Palacio Solecio</em>.</li>
+        <li><strong>3:15 PM:</strong> Check-in, unpack, and settle into your room.</li>
+        <li><strong>4:30 PM:</strong> Stroll down to <strong>Muelle Uno</strong> (the port promenade) for afternoon sun and a coffee or drink.</li>
+        <li><strong>8:00 PM:</strong> Dinner near the hotel on Calle Granada.</li>
+      </ul>
+
+      <h3 class="sub-title">Monday, Feb 1: Markets, Culture &amp; Plazas</h3>
+      <ul class="schedule-list">
+        <li><strong>10:00 AM:</strong> Head to the <strong>Atarazanas Central Market</strong> for local produce and atmosphere.</li>
+        <li><strong>11:30 AM:</strong> Walk through Plaza de la Constitución and pedestrianized Calle Larios.</li>
+        <li><strong>1:30 PM:</strong> Sit-down lunch around Plaza de la Merced.</li>
+        <li><strong>4:00 PM:</strong> Visit the <strong>Picasso Museum</strong> in the historic centre.</li>
+      </ul>
+
+      <h3 class="sub-title">Tuesday, Feb 2: Morning &amp; Park / Castle Grounds</h3>
+      <ul class="schedule-list">
+        <li><strong>9:00 AM:</strong> Leisurely B&amp;B breakfast at the hotel.</li>
+        <li><strong>Morning / Afternoon:</strong> Longer walk through Parque de Málaga and up toward the Gibralfaro castle grounds, followed by tapas in the old town.</li>
+      </ul>
+
+      <h3 class="sub-title">Wednesday, Feb 3: Morning &amp; Return Flight</h3>
+      <ul class="schedule-list">
+        <li><strong>Morning:</strong> Leisurely B&amp;B breakfast and check-out.</li>
+        <li><strong>Afternoon:</strong> Taxi to Málaga Airport for <strong>FR7045</strong> departing <strong>16:00</strong>, arriving in Dublin at <strong>18:10</strong>.</li>
+      </ul>
+
+      <div id="dynamic-stops-wrapper" style="display: none;">
+        <hr class="divider" />
+        <h3 class="sub-title">📝 Newly Added Stops (Your Live Updates)</h3>
+        <div id="dynamic-stops-list"></div>
+      </div>
+
+      <hr class="divider" />
+      <h3 class="sub-title">💬 Evolve Your Itinerary Live</h3>
+      <p>Type a new activity or thought below, pick the day, and hit <strong>Add to Itinerary</strong>.</p>
+
+      <form id="add-event-form" class="planner-form">
+        <div class="form-group">
+          <label for="event-day">Select Day</label>
+          <select id="event-day">
+            <option value="Sunday, Jan 31">Sunday, Jan 31</option>
+            <option value="Monday, Feb 1">Monday, Feb 1</option>
+            <option value="Tuesday, Feb 2">Tuesday, Feb 2</option>
+            <option value="Wednesday, Feb 3">Wednesday, Feb 3</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="event-time">Time (e.g., 5:00 PM)</label>
+          <input type="text" id="event-time" placeholder="e.g., 5:00 PM" />
+        </div>
+        <div class="form-group">
+          <label for="event-task">Activity / Note (e.g., Coffee at Café Central)</label>
+          <input type="text" id="event-task" placeholder="e.g., Coffee at Café Central" required />
+        </div>
+        <button type="submit" class="btn-primary">Add to Itinerary</button>
+      </form>
+    </section>
+
+    <!-- TAB 3: LIVE WEATHER -->
+    <section id="tab-weather" class="tab-panel">
+      <h2 class="section-title">Málaga Live Weather Forecast</h2>
+      <p>Automatically fetched in real-time via Open-Meteo (No API key required).</p>
+
+      <div id="weather-content">
+        <p>Loading live Málaga weather...</p>
+      </div>
+
+      <div class="callout-info">
+        💡 <em>Tip for Jan/Feb:</em> Midday sun on a sheltered terrace feels warm, but temperatures drop quickly after sunset. Keep a light jacket handy!
+      </div>
+    </section>
+
+    <!-- TAB 4: FOOD -->
+    <section id="tab-food" class="tab-panel">
+      <h2 class="section-title">Curated Dining &amp; Tapas Guide</h2>
+      <p>Five standout spots selected for food quality, distance from <strong>Palacio Solecio</strong>, and easy walking. Real culinary photos are paired side by side with customer reviews.</p>
+
+      <!-- 1. Bodega El Pimpi -->
+      <div class="resto-card">
+        <h3>1. Bodega El Pimpi</h3>
+        <div class="resto-meta">
+          <span class="resto-rating">⭐ 4.1 / 5 on Google (19,400+ reviews)</span>
+          <span class="resto-distance">🚶 ~50 m (~1 min walk from Palacio Solecio)</span>
+        </div>
+        <p><strong>Cuisine:</strong> Traditional Andalusian Tapas, Iberian Cured Meats, Cheeses &amp; Regional Wines.</p>
+        <div class="food-media-reviews">
+          <div class="food-thumb-box">
+            <img class="food-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/Migas_con_Naranja_(7068663227).jpg" alt="Migas con Naranja Andalusian dish" />
+            <div class="food-thumb-caption">Andalusian tapas &amp; regional plate</div>
+          </div>
+          <div class="reviews-col">
+            <div class="review-embed">
+              <div class="review-author">Siri · Google Review</div>
+              "El Pimpi is loved by locals and tourists alike, and it really does feel like a must see spot... The food is incredible, the pork literally melted in my mouth... The service is friendly, relaxed, and really attentive."
+            </div>
+            <div class="review-embed">
+              <div class="review-author">Héctor Martín · Google Review</div>
+              "El Pimpi completely lived up to the hype and excelled in every single aspect... vibrant, historic atmosphere and the incredibly attentive service... Spanish omelet (tortilla) was absolute perfection."
+            </div>
+          </div>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Bodega+El+Pimpi+Malaga" target="_blank">📍 Open Bodega El Pimpi on Google Maps</a>
+      </div>
+
+      <!-- 2. Casa Lola -->
+      <div class="resto-card">
+        <h3>2. Casa Lola (Calle Granada)</h3>
+        <div class="resto-meta">
+          <span class="resto-rating">⭐ 4.3 / 5 on Google</span>
+          <span class="resto-distance">🚶 ~120 m (~2 min walk from Palacio Solecio)</span>
+        </div>
+        <p><strong>Cuisine:</strong> Montaditos (Bite-sized Pintxos), Crispy Croquetas &amp; Vermouth Tavern Bites.</p>
+        <div class="food-media-reviews">
+          <div class="food-thumb-box">
+            <img class="food-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/Croquetas_Caseras_(7068664101).jpg" alt="Croquetas Caseras southern Spanish croquettes" />
+            <div class="food-thumb-caption">Homemade southern Spanish croquetas</div>
+          </div>
+          <div class="reviews-col">
+            <div class="review-embed">
+              <div class="review-author">Giselle Alonso · Google Review</div>
+              "Our favourite meal in Málaga, by far. And yes, even better than El Pimpi. We asked the waiter to choose for us and, honestly, he understood the assignment. Everything was delicious."
+            </div>
+            <div class="review-embed">
+              <div class="review-author">Harriet Walton · Google Review</div>
+              "Obviously very busy and popular... The croquettes and chicharrones were nice."
+            </div>
+          </div>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Casa+Lola+Calle+Granada+Malaga" target="_blank">📍 Open Casa Lola on Google Maps</a>
+      </div>
+
+      <!-- 3. Pez Lola -->
+      <div class="resto-card">
+        <h3>3. Pez Lola</h3>
+        <div class="resto-meta">
+          <span class="resto-rating">⭐ 4.6 / 5 on Google (3,800+ reviews)</span>
+          <span class="resto-distance">🚶 ~150 m (~2 min walk from Palacio Solecio)</span>
+        </div>
+        <p><strong>Cuisine:</strong> Fresh Mediterranean Seafood, Grilled Prawns, Calamari &amp; Coastal Small Plates.</p>
+        <div class="food-media-reviews">
+          <div class="food-thumb-box">
+            <img class="food-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/Muelle_1_Malaga.jpg" alt="Port of Malaga coastal dining setting" />
+            <div class="food-thumb-caption">Málaga port &amp; coastal seafood tradition</div>
+          </div>
+          <div class="reviews-col">
+            <div class="review-embed">
+              <div class="review-author">Dru Donaldson · Google Review</div>
+              "Fabulous service... Food was overall fabulous but ask for the recommendations... Services outstanding, menu great, quality exceptional... standouts for us was the tuna, the fried prawn &amp; sardines."
+            </div>
+            <div class="review-embed">
+              <div class="review-author">Tilemahos Pavlidis · Google Review</div>
+              "Amazing experience at Pez Lola. The seafood was super fresh and full of flavor, and the tapas were creative and well presented. The atmosphere is modern and cozy, and the service was friendly and quick."
+            </div>
+          </div>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Pez+Lola+Malaga" target="_blank">📍 Open Pez Lola on Google Maps</a>
+      </div>
+
+      <!-- 4. LOLITA Taberna Andaluza -->
+      <div class="resto-card">
+        <h3>4. LOLITA Taberna Andaluza</h3>
+        <div class="resto-meta">
+          <span class="resto-rating">⭐ 4.5 / 5 on Google (4,500+ reviews)</span>
+          <span class="resto-distance">🚶 ~300 m (~4 min walk from Palacio Solecio)</span>
+        </div>
+        <p><strong>Cuisine:</strong> Modern &amp; Classic Andalusian Tapas, Croquetas, Salmorejo &amp; Sharing Plates.</p>
+        <div class="food-media-reviews">
+          <div class="food-thumb-box">
+            <img class="food-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/Croquetas_Caseras_(7068664101).jpg" alt="Andalusian tapas style croquetas" />
+            <div class="food-thumb-caption">Andalusian tavern small plates</div>
+          </div>
+          <div class="reviews-col">
+            <div class="review-embed">
+              <div class="review-author">Štěpánka Slavíková · Google Review</div>
+              "We had a good time at Lolita Taberna Andaluza. Yazid was really welcoming and we enjoyed our time here. The prawn tagliatelle and the croquettes were delicious."
+            </div>
+            <div class="review-embed">
+              <div class="review-author">Liselotte C. · Google Review</div>
+              "Maria gave us a great service. Delicious tapas and a welcoming atmosphere in the heart of the old town."
+            </div>
+          </div>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=LOLITA+Taberna+Andaluza+Malaga" target="_blank">📍 Open LOLITA Taberna Andaluza on Google Maps</a>
+      </div>
+
+      <!-- 5. El Mesón de Cervantes -->
+      <div class="resto-card">
+        <h3>5. El Mesón de Cervantes</h3>
+        <div class="resto-meta">
+          <span class="resto-rating">⭐ 4.6 / 5 on Google (3,600+ reviews)</span>
+          <span class="resto-distance">🚶 ~350 m (~4–5 min walk from Palacio Solecio)</span>
+        </div>
+        <p><strong>Cuisine:</strong> Seasonal Mediterranean Tapas, Rice Dishes, Seafood &amp; Sit-Down Mains.</p>
+        <div class="food-media-reviews">
+          <div class="food-thumb-box">
+            <img class="food-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/Migas_con_Naranja_(7068663227).jpg" alt="Seasonal Spanish dish" />
+            <div class="food-thumb-caption">Seasonal southern Spanish dishes</div>
+          </div>
+          <div class="reviews-col">
+            <div class="review-embed">
+              <div class="review-author">Bori · Google Review</div>
+              "This was the first truly wonderful and memorable dining experience we had in Málaga... Each dish was served in the right order and at the perfect timing."
+            </div>
+            <div class="review-embed">
+              <div class="review-author">Arzu Geybulla · Google Review</div>
+              "Everything at this restaurant was fabulous. From friendly staff to the vibe and the quality of food... an open kitchen so you can watch the magic happen."
+            </div>
+          </div>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=El+Meson+de+Cervantes+Malaga" target="_blank">📍 Open El Mesón de Cervantes on Google Maps</a>
+      </div>
+    </section>
+
+    <!-- TAB 5: WALKING TOUR -->
+    <section id="tab-walking" class="tab-panel">
+      <h2 class="section-title">Walking Routes in Málaga</h2>
+
+      <h3 class="sub-title">Route A: The Historic Core &amp; Plazas</h3>
+      <div class="route-badge">~1.5 km · ~20–25 mins · Flat pedestrian streets</div>
+      <p>Palacio Solecio (Calle Granada) ➔ Plaza de la Constitución ➔ Calle Larios (Grand pedestrian avenue) ➔ Cathedral.</p>
+      <iframe
+        class="map-embed"
+        src="https://maps.google.com/maps?q=Calle%20Marqu%C3%A9s%20de%20Larios%2C%20M%C3%A1laga&t=&z=16&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        title="Route A Interactive Map">
+      </iframe>
+      <a class="map-link" href="https://www.google.com/maps/dir/?api=1&origin=Palacio+Solecio+Malaga&destination=Calle+Marques+de+Larios+Malaga&travelmode=walking" target="_blank">🧭 Open Route A in Google Maps App</a>
+
+      <hr class="divider" />
+
+      <h3 class="sub-title">Route B: The Harbour &amp; Sea Breeze Stroll</h3>
+      <div class="route-badge">~2.2 km · ~30–35 mins · Level park &amp; waterfront</div>
+      <p>Parque de Málaga (flat, shaded palm gardens) ➔ Muelle Uno (wide seaside promenade with rest benches).</p>
+      <iframe
+        class="map-embed"
+        src="https://maps.google.com/maps?q=Muelle%20Uno%2C%20M%C3%A1laga&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        title="Route B Interactive Map">
+      </iframe>
+      <a class="map-link" href="https://www.google.com/maps/dir/?api=1&origin=Palacio+Solecio+Malaga&destination=Muelle+Uno+Malaga&travelmode=walking" target="_blank">🧭 Open Route B in Google Maps App</a>
+
+      <hr class="divider" />
+
+      <h3 class="sub-title">Route C: Parque de Málaga &amp; Gibralfaro Castle Grounds Walk</h3>
+      <div class="route-badge">~4.2 km · ~60–75 mins · Longer distance with park &amp; uphill castle grounds</div>
+      <p>Palacio Solecio ➔ Parque de Málaga &amp; Paseo del Parque gardens ➔ Alcazaba &amp; Gibralfaro hillside parklands and castle ramparts (panoramic viewpoints over the bay and bullring).</p>
+      <iframe
+        class="map-embed"
+        src="https://maps.google.com/maps?q=Castillo%20de%20Gibralfaro%2C%20M%C3%A1laga&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        title="Route C Gibralfaro Interactive Map">
+      </iframe>
+      <a class="map-link" href="https://www.google.com/maps/dir/?api=1&origin=Palacio+Solecio+Malaga&destination=Castillo+de+Gibralfaro+Malaga&travelmode=walking" target="_blank">🧭 Open Route C in Google Maps App</a>
+    </section>
+
+    <!-- TAB 6: HISTORY -->
+    <section id="tab-history" class="tab-panel">
+      <h2 class="section-title">The Story of Málaga</h2>
+      <p>Nearly 3,000 years of continuous settlement have shaped Málaga from a Phoenician salt-salting outpost into a major Mediterranean port, cultural capital, and tech hub.</p>
+
+      <div class="era-block">
+        <h3 class="sub-title">Phoenician Era (c. 770 BCE)</h3>
+        <p>Founded as <em>Malaka</em> by Phoenician traders from Tyre beneath Mount Gibralfaro. Its early economy revolved around maritime trade, metalworking, pottery, and fish-salting factories (<em>cetariae</em>) along the coast, supported by a compact port settlement.</p>
+      </div>
+
+      <div class="era-block">
+        <h3 class="sub-title">Roman &amp; Moorish Eras</h3>
+        <p>Under Rome, <em>Malaca</em> expanded into a prosperous municipal port exporting wine, olive oil, and <em>garum</em> (fermented fish sauce), leaving behind the 1st-century BCE Roman Theatre. In 711 CE, Islamic rule transformed the city into <em>Mālaqah</em>—a thriving walled medieval centre of silk weaving, ceramics, citrus groves, and dried figs, anchored by the 11th-century Alcazaba and Gibralfaro fortress.</p>
+      </div>
+
+      <div class="era-block">
+        <h3 class="sub-title">Reconquista &amp; 19th-Century Industrial Era</h3>
+        <p>Captured in 1487 during the Reconquista, Málaga saw churches and Renaissance landmarks—including the Cathedral—rise over its medieval street grid. In the 1800s, Málaga became one of Spain's earliest industrial powerhouses: iron foundries (such as the Heredia works), textile mills, raisin and wine exports, and urban projects like Calle Marqués de Larios and the Parque de Málaga reshaped the city and drew a growing working and merchant population.</p>
+      </div>
+
+      <div class="era-block">
+        <h3 class="sub-title">Modern &amp; Contemporary Era (Up to 2026)</h3>
+        <p>Following 20th-century shifts from heavy industry toward service, maritime, and tourism economies—and celebrating native son Pablo Picasso through the Museo Picasso Málaga—the city has undergone a major cultural and economic renaissance. Málaga city has surpassed 600,000 residents (with over 1.8 million across the province), fueled by international tourism, the Muelle Uno waterfront transformation, high-speed rail and airport links, and technology/innovation hubs such as Málaga TechPark, while balancing rapid growth with housing and urban sustainability.</p>
+      </div>
+    </section>
+
+    <!-- TAB 7: SIGHTS -->
+    <section id="tab-sights" class="tab-panel">
+      <h2 class="section-title">Must-See Landmarks</h2>
+
+      <!-- Sight 1 -->
+      <div class="sight-block">
+        <h3 class="sub-title">Málaga Cathedral (La Manquita)</h3>
+        <p>Famous for its unfinished southern tower ('the one-armed lady') and quiet surrounding garden plaza, an easy walk from Calle Granada.</p>
+        <div class="sight-media-row">
+          <img class="sight-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/Catedral_de_malaga_(la_manquita).JPG" alt="Málaga Cathedral La Manquita" />
+          <div>
+            <div class="sight-caption">Cathedral of Málaga (La Manquita)</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Malaga+Cathedral" target="_blank">📍 Open Málaga Cathedral in Google Maps</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sight 2 -->
+      <div class="sight-block">
+        <h3 class="sub-title">Roman Theatre &amp; The Alcazaba</h3>
+        <p>Ancient 1st-century BCE Roman ruins resting right at the foot of the Moorish Alcazaba fortress.</p>
+        <div class="sight-media-row">
+          <img class="sight-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/Malaga_Spain_Alcazaba_Teatro.jpg" alt="Roman Theatre and Alcazaba in Málaga" />
+          <div>
+            <div class="sight-caption">Alcazaba &amp; Roman Theatre, Málaga</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Roman+Theatre+Malaga" target="_blank">📍 Open Roman Theatre &amp; Alcazaba in Google Maps</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sight 3 -->
+      <div class="sight-block">
+        <h3 class="sub-title">Museo Picasso Málaga</h3>
+        <p>Housed in the restored 16th-century Palacio de Buenavista, showcasing works by Málaga-born Pablo Picasso.</p>
+        <div class="sight-media-row">
+          <img class="sight-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/MuseoPicassoMalaga.jpg" alt="Museo Picasso Málaga" />
+          <div>
+            <div class="sight-caption">Museo Picasso Málaga</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Picasso+Museum+Malaga" target="_blank">📍 Open Picasso Museum in Google Maps</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sight 4 -->
+      <div class="sight-block" style="border-bottom: none;">
+        <h3 class="sub-title">Muelle Uno &amp; Port Promenade</h3>
+        <p>Open-air waterfront promenade at the Port of Málaga with harbour views, cafés, and evening strolls.</p>
+        <div class="sight-media-row">
+          <img class="sight-thumb" src="https://commons.wikimedia.org/wiki/Special:FilePath/Muelle_1_Malaga.jpg" alt="Muelle Uno Port of Málaga" />
+          <div>
+            <div class="sight-caption">Muelle Uno, Port of Málaga</div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Muelle+Uno+Malaga" target="_blank">📍 Open Muelle Uno in Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // --- 1. Tab Navigation Logic ---
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = `tab-${btn.dataset.tab}`;
+
+        tabButtons.forEach((b) => b.classList.remove('active'));
+        tabPanels.forEach((p) => p.classList.remove('active'));
+
+        btn.classList.add('active');
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+
+    // --- 2. Dynamic Itinerary Planner (Persisted in localStorage) ---
+    const STORAGE_KEY = 'malaga_companion_extra_events';
+    let extraEvents = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+    const wrapper = document.getElementById('dynamic-stops-wrapper');
+    const listContainer = document.getElementById('dynamic-stops-list');
+    const eventForm = document.getElementById('add-event-form');
+
+    function renderExtraEvents() {
+      if (extraEvents.length === 0) {
+        wrapper.style.display = 'none';
+        listContainer.innerHTML = '';
+        return;
+      }
+
+      wrapper.style.display = 'block';
+      listContainer.innerHTML = extraEvents
+        .map(
+          (ev, index) => `
+          <div class="added-stop-item">
+            <div><strong>${escapeHtml(ev.day)}</strong> at <strong>${escapeHtml(ev.time || 'Flexible')}</strong>: ${escapeHtml(ev.task)}</div>
+            <button type="button" class="btn-delete" onclick="deleteEvent(${index})">Remove</button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    window.deleteEvent = function (index) {
+      extraEvents.splice(index, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(extraEvents));
+      renderExtraEvents();
+    };
+
+    eventForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const day = document.getElementById('event-day').value;
+      const time = document.getElementById('event-time').value.trim();
+      const task = document.getElementById('event-task').value.trim();
+
+      if (!task) return;
+
+      extraEvents.push({ day, time: time || 'Flexible', task });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(extraEvents));
+
+      document.getElementById('event-time').value = '';
+      document.getElementById('event-task').value = '';
+      renderExtraEvents();
+    });
+
+    renderExtraEvents();
+
+    // --- 3. Live Weather Forecast via Open-Meteo ---
+    async function loadMalagaWeather() {
+      const weatherContainer = document.getElementById('weather-content');
+      const weatherUrl =
+        'https://api.open-meteo.com/v1/forecast?latitude=36.7213&longitude=-4.4214&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&timezone=Europe%2FMadrid';
+
+      try {
+        const response = await fetch(weatherUrl);
+        if (!response.ok) throw new Error('Weather fetch failed');
+        const data = await response.json();
+
+        const current = data.current || {};
+        const daily = data.daily || {};
+
+        let forecastHtml = `
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-label">🌡️ Current Temp</div>
+              <div class="metric-value">${current.temperature_2m ?? '—'}°C</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">🤗 Feels Like</div>
+              <div class="metric-value">${current.apparent_temperature ?? '—'}°C</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">💧 Humidity</div>
+              <div class="metric-value">${current.relative_humidity_2m ?? '—'}%</div>
+            </div>
+          </div>
+          <hr class="divider" />
+          <h3 class="sub-title">📅 5-Day Outlook</h3>
+        `;
+
+        const dates = daily.time || [];
+        const maxTemps = daily.temperature_2m_max || [];
+        const minTemps = daily.temperature_2m_min || [];
+        const rainProbs = daily.precipitation_probability_max || [];
+
+        for (let i = 0; i < Math.min(5, dates.length); i++) {
+          forecastHtml += `
+            <div class="forecast-row">
+              <strong>${dates[i]}</strong> ➔ High: <strong>${maxTemps[i]}°C</strong> | Low: <strong>${minTemps[i]}°C</strong> | Rain Risk: <strong>${rainProbs[i]}%</strong>
+            </div>
+          `;
+        }
+
+        weatherContainer.innerHTML = forecastHtml;
+      } catch (err) {
+        weatherContainer.innerHTML = `
+          <div class="callout-info" style="border-color: #e53e3e; color: #e53e3e;">
+            Could not fetch live weather data at the moment. Please check your internet connection.
+          </div>
+        `;
+      }
+    }
+
+    loadMalagaWeather();
+  </script>
+</body>
+</html>
